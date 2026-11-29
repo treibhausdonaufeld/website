@@ -74,7 +74,7 @@ for (const list of cells.values()) list.sort((a, b) => a.start.getTime() - b.sta
 <style>
   .cal td { min-width: 240px; }
   .cal tr.today th { color: var(--primary); }
-  .it { display: block; font-size: 14px; border-radius: 6px; padding: 4px 8px; margin-bottom: 4px; text-decoration: none; color: var(--ink); }
+  .it { display: block; font-size: var(--text-body); border-radius: 6px; padding: 4px 8px; margin-bottom: 4px; text-decoration: none; color: var(--ink); }
   .it.bestaetigt { background: var(--surface-2); border-left: 4px solid var(--primary); }
   .it.vorlaeufig { background: var(--st-req); color: var(--todo-ink); }
   .it.gesperrt { background: var(--tint); color: var(--muted); }

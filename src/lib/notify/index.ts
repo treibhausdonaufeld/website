@@ -61,10 +61,10 @@ const footer = () =>
   `Fragen? Schreib uns im Matrix-Raum ${config.matrixHalloRoom} oder an ${config.contactEmail}.\n\nTreibhaus Donaufeld · Simone-Veil-Gasse 7 · 1210 Wien`;
 
 function htmlWrap(paragraphs: string[]): string {
-  return `<!doctype html><html lang="de"><body style="font-family:system-ui,sans-serif;font-size:16px;line-height:1.5;color:#1E1C19;background:#FAF8F3;padding:24px">
+  return `<!doctype html><html lang="de"><body style="font-family:system-ui,sans-serif;font-size:17px;line-height:1.5;color:#1E1C19;background:#FAF8F3;padding:24px">
 <div style="max-width:560px;margin:0 auto;background:#fff;border:1px solid #E2DDD1;border-radius:12px;padding:24px">
 ${paragraphs.map((p) => `<p style="margin:0 0 16px">${p}</p>`).join('\n')}
-<p style="margin:24px 0 0;color:#5F5A50;font-size:14px">Fragen? Schreib uns im Matrix-Raum <a href="https://matrix.to/#/${encodeURIComponent(config.matrixHalloRoom)}" style="color:#5D7A10">${esc(config.matrixHalloRoom)}</a> oder an <a href="mailto:${config.contactEmail}" style="color:#5D7A10">${config.contactEmail}</a>.<br>Treibhaus Donaufeld · Simone-Veil-Gasse 7 · 1210 Wien</p>
+<p style="margin:24px 0 0;color:#5F5A50;font-size:17px">Fragen? Schreib uns im Matrix-Raum <a href="https://matrix.to/#/${encodeURIComponent(config.matrixHalloRoom)}" style="color:#5D7A10">${esc(config.matrixHalloRoom)}</a> oder an <a href="mailto:${config.contactEmail}" style="color:#5D7A10">${config.contactEmail}</a>.<br>Treibhaus Donaufeld · Simone-Veil-Gasse 7 · 1210 Wien</p>
 </div></body></html>`;
 }
 

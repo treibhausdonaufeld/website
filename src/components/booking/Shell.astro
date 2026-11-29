@@ -23,11 +23,11 @@ const { step, back = null, context } = Astro.props;
   .shell-wrap { padding-top: 40px; padding-bottom: 64px; }
   .shell { max-width: 600px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 24px; overflow: hidden; }
   .head { padding: 18px 28px 0; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
-  .between { justify-content: space-between; font-size: 15px; }
+  .between { justify-content: space-between; font-size: var(--text-body); }
   .progress { height: 6px; background: var(--line-soft); border-radius: 999px; margin-top: 12px; overflow: hidden; }
   .progress span { display: block; height: 100%; background: var(--primary); border-radius: 999px; }
   .body { padding: 28px; }
-  .body :global(h1) { font-size: 32px; color: var(--primary-text); }
+  .body :global(h1) { color: var(--primary-text); }
   :global(:root[data-theme='dark']) .body :global(h1) { color: var(--ink); }
   @media (max-width: 640px) {
     .shell-wrap { padding-top: 16px; }

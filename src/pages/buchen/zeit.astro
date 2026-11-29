@@ -141,11 +141,11 @@ const LBL = { frei: 'frei', angefragt: 'angefragt', belegt: 'belegt', gesperrt: 
 </Base>
 <style>
   .days { display: flex; gap: 6px; margin-bottom: 20px; align-items: stretch; }
-  .day { flex: 1; display: flex; flex-direction: column; align-items: center; border: 1px solid var(--line-strong); border-radius: 10px; padding: 6px 0; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.2; min-width: 0; }
+  .day { flex: 1; display: flex; flex-direction: column; align-items: center; border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 0; text-decoration: none; color: var(--ink); font-size: var(--text-body); line-height: 1.2; min-width: 0; }
   .day[aria-current] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
   .day.past { opacity: 0.4; }
-  .wk { display: flex; align-items: center; padding: 0 4px; text-decoration: none; font-size: 22px; }
-  .dayh { font-size: 17px; letter-spacing: 0; margin: 0 0 8px; }
+  .wk { display: flex; align-items: center; padding: 0 4px; text-decoration: none; font-size: var(--text-h3); }
+  .dayh { letter-spacing: 0; margin: 0 0 8px; }
   .timeform { margin-top: 24px; }
   .two { flex-wrap: nowrap; }
   .two .field { flex: 1; }
