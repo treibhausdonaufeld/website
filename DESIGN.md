@@ -73,9 +73,26 @@ requirement from the briefing (privacy / no third-party requests).
 | Body | Regular **400**, minimum **16 px**; site default is 17 px / 1.6 |
 | Monospace (codes only) | `ui-monospace, Menlo, monospace` for OTP/booking codes — do not use for prose |
 
-Typography scale in use (from the design): display 72 px, hero 56 px, section 32–36 px,
-card title 24–26 px, body 17–18 px, meta 15 px.
-Do not introduce another font family, and do not load fonts from Google Fonts.
+**Four sizes, no more.** Every size on the site comes from a token in
+`src/styles/tokens.css`; components must not declare their own `font-size` values
+(`grep -r "font-size" src` may only return these four tokens).
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--text-body` | `1.0625rem` (17 px), fixed | All running text, UI, forms, tables, buttons, meta, captions, badges |
+| `--text-h3` | `clamp(1.375rem, 1.25rem + 0.55vw, 1.5rem)` (22–24 px) | `h3`, card titles, sub-headings, chat panel title |
+| `--text-h2` | `clamp(1.75rem, 1.45rem + 1.4vw, 2.25rem)` (28–36 px) | `h2`, section headings, large figures (date, house numbers) |
+| `--text-h1` | `clamp(2.25rem, 1.6rem + 2.9vw, 3.5rem)` (37–56 px) | `h1`, one per page |
+
+Rules:
+
+- Headings are **at least 1.3×** the body size at every viewport; do not shrink a heading
+  below its token to fit a narrow container — shorten the text or let it wrap
+  (`text-wrap: balance` is set globally).
+- Meta text is not a separate size. Distinguish it with `--muted` colour, 600/700 weight or
+  uppercase letterspacing (`.eyebrow`, `.cat`, `.badge`), never with a fifth size.
+- `.small`/`.lead` are measurement/semantic hooks only; they resolve to `--text-body`.
+- Do not introduce another font family, and do not load fonts from Google Fonts.
 
 ---
 

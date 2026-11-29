@@ -42,5 +42,5 @@ const error = Astro.url.searchParams.get('fehler') === 'raum';
   .choice:has(input:checked) { border-color: var(--primary); background: var(--surface-2); }
   .choice input { width: 20px; height: 20px; accent-color: var(--primary); flex: none; }
   .choice > span { display: flex; flex-direction: column; }
-  .choice .muted { font-size: 15px; }
+  .choice .muted { font-size: var(--text-body); }
 </style>

@@ -23,12 +23,12 @@ const { events } = Astro.props;
 <style>
   .events { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
   .events li { display: flex; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .date { width: 64px; flex: none; text-align: center; line-height: 1; }
-  .date .d { display: block; font-size: 36px; font-weight: 800; letter-spacing: -0.02em; }
-  .date .m { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
-  .date.plus { font-size: 24px; color: var(--muted); }
+  .date { width: 76px; flex: none; text-align: center; line-height: 1; }
+  .date .d { display: block; font-size: var(--text-h2); font-weight: 800; letter-spacing: -0.02em; }
+  .date .m { display: block; font-size: var(--text-body); font-weight: 700; letter-spacing: 0.02em; color: var(--muted); margin-top: 6px; }
+  .date.plus { font-size: var(--text-h3); color: var(--muted); }
   .what { flex: 1; min-width: 0; }
-  .what h3 { font-size: 18px; margin: 0 0 2px; letter-spacing: 0; }
+  .what h3 { margin: 0 0 2px; letter-spacing: 0; }
   .what h3 a { color: var(--ink); text-decoration: none; }
   .what h3 a:hover { text-decoration: underline; }
   .what p { margin: 0; }

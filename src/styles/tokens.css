@@ -45,6 +45,11 @@
   --st-req: #fff0b3;
   --st-busy: #4a2c7a;
   --st-block: repeating-linear-gradient(135deg, #c9c0ae 0 4px, #ede9e0 4px 8px);
+  /* Schriftgrößen: genau vier Stufen, mehr nicht (Erklärung in DESIGN.md). */
+  --text-body: 1.0625rem;                              /* 17 px – Lauftext, UI, Meta, Formulare */
+  --text-h3: clamp(1.375rem, 1.25rem + 0.55vw, 1.5rem); /* 22–24 px */
+  --text-h2: clamp(1.75rem, 1.45rem + 1.4vw, 2.25rem);  /* 28–36 px */
+  --text-h1: clamp(2.25rem, 1.6rem + 2.9vw, 3.5rem);    /* 37–56 px */
   color-scheme: light;
 }
 

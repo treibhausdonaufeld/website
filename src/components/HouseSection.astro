@@ -29,17 +29,17 @@ const floors = [
 </figure>
 <style>
   .house { margin: 0; width: 100%; max-width: 520px; }
-  .building { border: 2px solid var(--ink); border-left: 10px solid var(--leaf); background: var(--surface); font-size: 13px; }
-  .floor { display: flex; gap: 16px; align-items: center; min-height: 28px; padding: 3px 12px; border-bottom: 1px solid var(--line); }
-  .floor.hl { background: var(--tint); min-height: 36px; }
-  .n { width: 18px; font-weight: 700; flex: none; }
+  .building { border: 2px solid var(--ink); border-left: 10px solid var(--leaf); background: var(--surface); font-size: var(--text-body); }
+  .floor { display: flex; gap: 12px; align-items: center; min-height: 34px; padding: 5px 12px; border-bottom: 1px solid var(--line); }
+  .floor.hl { background: var(--tint); min-height: 42px; }
+  .n { width: 26px; font-weight: 700; flex: none; }
   .wins { display: flex; gap: 6px; align-items: center; }
   .wins i { display: inline-block; width: 14px; height: 10px; border: 1px solid var(--line-strong); }
   .wins em { font-style: normal; color: var(--muted); margin-left: 12px; }
   .eg { background: var(--brand); color: var(--on-brand); padding: 14px 12px; border-bottom: 0; align-items: flex-start; }
-  .eg b { font-size: 15px; }
+  .eg b { display: block; margin-bottom: 2px; }
   .rooms { display: flex; gap: 8px; margin-top: 10px; }
-  .rooms a { background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 3px; }
+  .rooms a { background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 700; font-size: var(--text-body); padding: 4px 10px; border-radius: 3px; }
   .eg > span { display: flex; flex-direction: column; }
-  figcaption { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  figcaption { display: flex; justify-content: space-between; font-size: var(--text-body); color: var(--muted); margin-top: 8px; }
 </style>

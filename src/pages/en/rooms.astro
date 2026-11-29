@@ -14,7 +14,7 @@ const rooms = [
     <div class="grid-3" style="margin-top:32px">
       {rooms.map((r) => (
         <article class="card">
-          <h2 style="font-size:24px">{r.name}</h2>
+          <h2>{r.name}</h2>
           <p class="muted">about {r.cap} people · {r.use}</p>
           <p class="row"><a class="btn" href={`/buchen/zeit?raum=${r.slug}`}>Request (German form)</a> <a href={`/raeume/${r.slug}#belegung`}>When is it free?</a></p>
         </article>

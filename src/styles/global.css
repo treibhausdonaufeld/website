@@ -32,7 +32,7 @@ html {
 body {
   margin: 0;
   font-family: 'Kumbh Sans Variable', 'Kumbh Sans', system-ui, sans-serif;
-  font-size: 17px;
+  font-size: var(--text-body);
   line-height: 1.6;
   color: var(--ink);
   background: var(--bg);
@@ -66,23 +66,27 @@ h1,
 h2,
 h3 {
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   margin: 0 0 0.5em;
+  text-wrap: balance;
 }
 h1 {
-  font-size: clamp(36px, 6vw, 64px);
+  font-size: var(--text-h1);
+  line-height: 1.05;
   letter-spacing: -0.03em;
 }
 h2 {
-  font-size: clamp(26px, 3.5vw, 36px);
+  font-size: var(--text-h2);
 }
 h3 {
-  font-size: 21px;
+  font-size: var(--text-h3);
+  line-height: 1.25;
   letter-spacing: -0.01em;
 }
 p {
   margin: 0 0 1em;
+  text-wrap: pretty;
 }
 
 .wrap {
@@ -137,20 +141,22 @@ p {
 }
 
 .eyebrow {
-  font-size: 14px;
+  font-size: var(--text-body);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--leaf);
 }
 .muted {
   color: var(--muted);
 }
+/* Meta-Hinweise bleiben bewusst auf der Grundgröße: abgesetzt wird über Farbe,
+   nicht über eine fünfte Schriftgröße (siehe DESIGN.md, Typografie). */
 .small {
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 .lead {
-  font-size: 21px;
+  font-size: var(--text-body);
   max-width: 34em;
 }
 
@@ -159,7 +165,7 @@ p {
   color: var(--todo-ink);
   padding: 0 4px;
   border-radius: 3px;
-  font-size: 0.9em;
+  font-size: var(--text-body);
 }
 
 /* Fotoplatzhalter */
@@ -170,7 +176,7 @@ p {
   justify-content: center;
   text-align: center;
   color: var(--ph-ink);
-  font-size: 13px;
+  font-size: var(--text-body);
   line-height: 1.4;
   padding: 16px;
   border: 1px solid var(--ph-line);
@@ -214,7 +220,7 @@ p {
   width: 100%;
   padding: 16px 24px;
   border-radius: 999px;
-  font-size: 18px;
+  font-size: var(--text-body);
 }
 .btn.ghost {
   background: transparent;
@@ -225,7 +231,7 @@ p {
 }
 .btn.small {
   padding: 6px 12px;
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 .btn.danger {
   background: var(--err);
@@ -316,7 +322,7 @@ textarea[aria-invalid='true'] {
 }
 .field-error {
   color: var(--err-text);
-  font-size: 15px;
+  font-size: var(--text-body);
 }
 fieldset {
   border: 0;
@@ -366,7 +372,7 @@ td {
   vertical-align: top;
 }
 th {
-  font-size: 14px;
+  font-size: var(--text-body);
   color: var(--muted);
 }
 .table-scroll {
@@ -378,9 +384,9 @@ th {
 /* Badges */
 .badge {
   display: inline-block;
-  font-size: 12px;
+  font-size: var(--text-body);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 2px 8px;
   border-radius: 999px;
@@ -404,9 +410,9 @@ th {
   color: var(--err-text);
 }
 .cat {
-  font-size: 12px;
+  font-size: var(--text-body);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--leaf);
 }
@@ -416,7 +422,6 @@ th {
   max-width: 44em;
 }
 .prose h2 {
-  font-size: 26px;
   margin-top: 1.6em;
 }
 .prose ul {
@@ -428,7 +433,7 @@ th {
 
 /* Breadcrumb */
 .crumbs {
-  font-size: 15px;
+  font-size: var(--text-body);
   color: var(--muted);
   margin: 24px 0 8px;
 }
@@ -441,7 +446,7 @@ th {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 20px;
-  font-size: 14px;
+  font-size: var(--text-body);
   padding: 0;
   list-style: none;
   margin: 0 0 12px;
@@ -474,7 +479,7 @@ th {
 /* Zeitleiste eines Tages */
 .timeline {
   display: flex;
-  height: 44px;
+  height: 48px;
   border: 1px solid var(--line-strong);
   border-radius: 8px;
   overflow: hidden;
@@ -483,7 +488,7 @@ th {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: var(--text-body);
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
@@ -501,7 +506,7 @@ th {
 .timeline-scale {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: var(--text-body);
   color: var(--muted);
   margin-top: 4px;
 }
