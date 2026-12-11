@@ -14,7 +14,9 @@ const error = Astro.url.searchParams.get('fehler') === 'raum';
 ---
 <Base title="Raum buchen" description="Viertelsaal oder Viertelküche anfragen – ohne Konto, Bestätigung per E-Mail oder Matrix.">
   <Shell step={1} back={{ href: '/raeume', label: 'Zurück' }}>
+    <span class="eyebrow">Raum für deine Ideen</span>
     <h1>Welchen Raum brauchst du?</h1>
+    <p class="muted">Viertelküche, Viertelsaal oder beide Räume zusammen – du fragst unverbindlich an. <a href="/raeume">Ausstattung und Fotos ansehen</a></p>
     {error && <p class="error-box" role="alert">Bitte wähl einen Raum.</p>}
     <form method="get" action="/buchen/zeit">
       <fieldset>

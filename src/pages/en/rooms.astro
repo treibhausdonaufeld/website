@@ -2,24 +2,44 @@
 import Email from '../../components/Email.astro';
 import Base from '../../layouts/Base.astro';
 const rooms = [
-  { slug: 'viertelsaal', name: 'Viertelsaal (hall)', cap: 60, use: 'talks, workshops, meetings, parties' },
-  { slug: 'viertelkueche', name: 'Viertelküche (kitchen)', cap: 15, use: 'parties, cooking classes, get-togethers' },
-  { slug: 'saal-kueche', name: 'Hall + kitchen together', cap: 75, use: 'bigger parties' },
+  { slug: 'viertelsaal', name: 'Viertelsaal (hall)', cap: 60, area: 75, use: 'workshops, seminars, parties, exhibitions' },
+  { slug: 'viertelkueche', name: 'Viertelküche (kitchen)', cap: 15, area: 40, use: 'parties, cooking, handicrafts' },
+  { slug: 'saal-kueche', name: 'Hall + kitchen together', cap: 75, area: null, use: 'bigger parties' },
 ];
 ---
 <Base title="Rooms" lang="en" alternate="/raeume">
   <section class="wrap section">
-    <h1>Rooms for the neighbourhood</h1>
-    <p class="lead">You can request our ground-floor rooms for your party, class or initiative. You don’t need an account or a password.</p>
+    <span class="eyebrow">Your neighbourhood centre in the heart of the quarter</span>
+    <h1>Quarter rooms</h1>
+    <p class="lead">The rooms on our ground floor are a place to meet and to exchange – open to initiatives and projects of all kinds. The events here are as varied as the neighbourhood.</p>
+    <div class="prose" style="margin-top:24px">
+      <p>If you want to shape your neighbourhood and have an idea for an event or a workshop, our cosy Viertelküche and the well-equipped Viertelsaal are available – or both rooms together. We are happy to help with planning and putting your idea into practice wherever we can: just drop by, <a href="/en/contact">write to us</a> or use our <a href="/buchen">request form</a>.</p>
+      <p>You can of course also book the rooms for private parties, meetings or closed events – those dates do not appear in the public calendar.</p>
+    </div>
     <div class="grid-3" style="margin-top:32px">
       {rooms.map((r) => (
         <article class="card">
           <h2>{r.name}</h2>
-          <p class="muted">about {r.cap} people · {r.use}</p>
+          <p class="muted">about {r.cap} people{r.area ? ` · ${r.area} m²` : ''} · {r.use}</p>
           <p class="row"><a class="btn" href={`/buchen/zeit?raum=${r.slug}`}>Request (German form)</a> <a href={`/raeume/${r.slug}#belegung`}>When is it free?</a></p>
         </article>
       ))}
     </div>
+    <p class="row" style="margin-top:32px"><a class="btn" href="/termine">Event calendar</a> <a href="/termine.ics">Subscribe (iCal)</a></p>
     <p class="notice" style="margin-top:32px">Prices, house rules and key handover: <mark class="todo">TODO</mark>. Questions? Write to <Email />.</p>
+  </section>
+
+  <section class="wrap section" id="volunteering">
+    <h2>Volunteer work and sharing</h2>
+    <div class="prose">
+      <p>Our work for and around these rooms is based on voluntary engagement and is mostly unpaid. We do not aim at profit, but we depend on a fee for letting the rooms in order to cover rent, energy and improvements to the equipment.</p>
+      <p>For living together in our house we have formulated principles of sharing that we also want to see respected in the publicly used rooms:</p>
+      <ul>
+        <li>Trust matters more to us than strict rules.</li>
+        <li>We think of the people who come after us.</li>
+        <li>We talk about it and listen to each other.</li>
+        <li>We take responsibility ourselves.</li>
+      </ul>
+    </div>
   </section>
 </Base>
