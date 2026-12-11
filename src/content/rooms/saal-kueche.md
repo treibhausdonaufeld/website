@@ -7,10 +7,7 @@ ausstattung:
   - Alles aus Viertelsaal und Viertelküche
 barrierefrei: offen
 barrierefreiText: "[TODO: ja/nein, WC]"
-preise:
-  privat: "[TODO: Preis / Spende]"
-  gemeinnuetzig: "[TODO: Preis / Spende]"
-  kommerziell: "[TODO: Preis]"
+kostenHinweis: In unserer Aufbauphase machen wir uns die Kosten individuell mit dir aus. Eine Preisliste für halbe und ganze Tage folgt noch; alle Preise verstehen sich exklusive 20 % USt.
 bilder:
   - alt: Saal und Küche bei einem Fest
 bookingId: saal-kueche

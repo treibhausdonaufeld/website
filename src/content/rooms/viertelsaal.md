@@ -1,17 +1,20 @@
 ---
 name: Viertelsaal
-kurz: Der große Raum im Erdgeschoß. Für Vorträge, Workshops, Versammlungen und Feste.
+kurz: 75 m² großer Saal mit knapp 4,50 m Raumhöhe – für Workshops und Seminare, Feiern, Ausstellungen, Yoga, Akrobatik und vieles mehr.
 kapazitaet: 60
-nutzung: Vorträge, Feste
+flaeche: 75
+nutzung: Workshops, Seminare, Feiern
 ausstattung:
-  - "[TODO: Tische, Stühle, Beamer, Musikanlage …]"
+  - "Soundsystem [TODO: Details folgen]"
+  - Beamer und Leinwand
+  - variable Beleuchtung
+  - stapelbare Stühle und sechs große Tische
+  - Bilderleisten
+  - Flipchart
 barrierefrei: offen
 barrierefreiText: "[TODO: ja/nein, WC]"
 kombinierbarMit: viertelkueche
-preise:
-  privat: "[TODO: Preis / Spende]"
-  gemeinnuetzig: "[TODO: Preis / Spende]"
-  kommerziell: "[TODO: Preis]"
+kostenHinweis: In unserer Aufbauphase machen wir uns die Kosten individuell mit dir aus. Eine Preisliste für halbe und ganze Tage folgt noch; alle Preise verstehen sich exklusive 20 % USt.
 bilder:
   - alt: Viertelsaal hell und leer, Blick zur Fensterfront
   - alt: bestuhlt für Vortrag
@@ -21,6 +24,6 @@ bookingId: viertelsaal
 reihenfolge: 1
 ---
 
-Der Viertelsaal ist der große Raum im Erdgeschoß vom Treibhaus. Er ist offen für alle aus dem Viertel: für Vorträge, Workshops, Versammlungen, Kurse und Feste.
+Der Viertelsaal ist der große Raum im Erdgeschoß vom Treibhaus: 75 m², knapp 4,50 m hoch, Platz für rund 60 Personen. Er ist offen für alle aus dem Viertel – für Workshops und Seminare, Feiern, Ausstellungen, Yoga, Akrobatik und vieles mehr.
 
 Für größere Feste kannst du ihn zusammen mit der Viertelküche buchen.

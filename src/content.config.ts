@@ -40,12 +40,16 @@ const rooms = defineCollection({
     name: z.string(),
     kurz: z.string(),
     kapazitaet: z.number(),
+    /** Fläche in m² */
+    flaeche: z.number().optional(),
     nutzung: z.string(),
     ausstattung: z.array(z.string()).default([]),
     barrierefrei: z.enum(['ja', 'nein', 'teilweise', 'offen']).default('offen'),
     barrierefreiText: z.string().optional(),
     kombinierbarMit: z.string().optional(),
-    preise: z.object({ privat: z.string(), gemeinnuetzig: z.string(), kommerziell: z.string() }),
+    /** Ersatz für die Preisliste, solange die Preise noch nicht feststehen */
+    kostenHinweis: z.string().optional(),
+    preise: z.object({ privat: z.string(), gemeinnuetzig: z.string(), kommerziell: z.string() }).optional(),
     einschulung: z.boolean().default(false),
     bilder: z.array(z.object({ src: z.string().optional(), alt: z.string() })).default([]),
     /** slug im Buchungsdienst (SQLite) */
