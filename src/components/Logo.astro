@@ -1,16 +1,17 @@
 ---
 // Logos über Vite importieren: Dateiname mit Hash unter /_astro/, dort lange gecacht (Caddyfile).
 // Aus /public kamen sie ohne Cache-Header und fehlten beim Seitenwechsel kurz.
-import logoLight from '../assets/logo/logo-gruen.png';
-import logoDark from '../assets/logo/logo-hell-dunkelmodus.png';
+import logoLight from '../assets/logo/logo-gruen.webp';
+import logoDark from '../assets/logo/logo-hell-dunkelmodus.webp';
 
 interface Props { height?: number; href?: string; label?: string }
 const { height = 54, href = '/', label = 'treibhaus donaufeld – zur Startseite' } = Astro.props;
-const w = Math.round((height * 1562) / 569);
+const w = Math.round((height * 320) / 117);
 ---
 <a href={href} class="logo">
-  <img class="lg-l" src={logoLight.src} alt={label} width={w} height={height} decoding="sync" style={`height:${height}px;width:auto`} />
-  <img class="lg-d" src={logoDark.src} alt={label} width={w} height={height} decoding="sync" style={`height:${height}px;width:auto`} />
+  <!-- loading="lazy": die verdeckte Variante wird erst geladen, wenn der Dunkelmodus sie einblendet. -->
+  <img class="lg-l" src={logoLight.src} alt={label} width={w} height={height} loading="lazy" decoding="sync" style={`height:${height}px;width:auto`} />
+  <img class="lg-d" src={logoDark.src} alt={label} width={w} height={height} loading="lazy" decoding="sync" style={`height:${height}px;width:auto`} />
 </a>
 <style>
   .logo { display: block; line-height: 0; }

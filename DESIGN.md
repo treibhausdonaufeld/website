@@ -41,8 +41,8 @@ Rough color proportions of a page (from the brand board): **60 %** paper/white,
 | [`design/logo/logo-hell-dunkelmodus.png`](design/logo/logo-hell-dunkelmodus.png) | Master, light green `#B9D27A`, for dark mode |
 | [`design/logo/logo-original.png`](design/logo/logo-original.png) | Original color version (archive/reference only) |
 | [`design/logo/bildmarke.svg`](design/logo/bildmarke.svg) | Mark only (stem + leaves) as vector; base for favicons |
-| [`src/assets/logo/logo-gruen.png`](src/assets/logo/logo-gruen.png) | Bundled copy used by the site (imported via Vite, hashed URL) |
-| [`src/assets/logo/logo-hell-dunkelmodus.png`](src/assets/logo/logo-hell-dunkelmodus.png) | Bundled dark-mode copy |
+| [`src/assets/logo/logo-gruen.webp`](src/assets/logo/logo-gruen.webp) | Bundled copy used by the site, 320×117 WebP (imported via Vite, hashed URL) |
+| [`src/assets/logo/logo-hell-dunkelmodus.webp`](src/assets/logo/logo-hell-dunkelmodus.webp) | Bundled dark-mode copy, 320×117 WebP |
 | [`public/favicon.svg`](public/favicon.svg) | Favicon mark; switches to `#B9D27A` in dark mode |
 | [`src/components/Logo.astro`](src/components/Logo.astro) | Renders both variants, CSS decides which one is visible |
 
