@@ -31,6 +31,8 @@ export const config = {
   backupDir: env('BACKUP_DIR', ''),
   backupKeep: num('BACKUP_KEEP', 7),
   seed: bool('SEED', true),
+  /** Abonnierte Kalender (iCal) abrufen; in Tests aus, damit die Belegung nicht vom Live-Kalender abhängt. */
+  calendarSync: bool('CALENDAR_SYNC', true),
 
   sessionSecret: env('SESSION_SECRET', isProd ? '' : 'dev-session-secret-bitte-aendern'),
   hmacSecret: env('HMAC_SECRET', isProd ? '' : 'dev-hmac-secret-bitte-aendern'),

@@ -40,13 +40,19 @@ export async function syncCalendars(db: DB) {
 }
 
 export function startJobs(db: DB, notifier: Notifier): Cron[] {
-  // Beim Start sofort abrufen, damit Sperren nicht erst nach 15 Minuten greifen.
-  syncCalendars(db).catch((err) => log.error('Kalender-Abruf fehlgeschlagen', { err }));
+  if (config.calendarSync) {
+    // Beim Start sofort abrufen, damit Sperren nicht erst nach 15 Minuten greifen.
+    syncCalendars(db).catch((err) => log.error('Kalender-Abruf fehlgeschlagen', { err }));
+  }
   return [
     // Abonnierte Kalender: alle 15 Minuten
-    new Cron('*/15 * * * *', { ...opts, name: 'kalender' }, async () => {
-      await syncCalendars(db);
-    }),
+    ...(config.calendarSync
+      ? [
+          new Cron('*/15 * * * *', { ...opts, name: 'kalender' }, async () => {
+            await syncCalendars(db);
+          }),
+        ]
+      : []),
     // Haltefrist: jede Minute
     new Cron('* * * * *', { ...opts, name: 'haltefrist' }, async () => {
       const n = await expireHolds(db, notifier);
