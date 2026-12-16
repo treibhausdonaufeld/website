@@ -12,7 +12,7 @@ export default defineConfig({
   },
   webServer: {
     // frische Datenbank, Mails landen im Log (kein SMTP)
-    command: `rm -rf test-results/e2e && mkdir -p test-results/e2e && DATABASE_PATH=test-results/e2e/t.db MATRIX_STATE_FILE=test-results/e2e/m.json PUBLIC_URL=http://localhost:${PORT} PORT=${PORT} MIN_FORM_SECONDS=0 node server.mjs > test-results/e2e/server.log 2>&1`,
+    command: `rm -rf test-results/e2e && mkdir -p test-results/e2e && DATABASE_PATH=test-results/e2e/t.db MATRIX_STATE_FILE=test-results/e2e/m.json PUBLIC_URL=http://localhost:${PORT} PORT=${PORT} MIN_FORM_SECONDS=0 CALENDAR_SYNC=false node server.mjs > test-results/e2e/server.log 2>&1`,
     url: `http://localhost:${PORT}/health`,
     reuseExistingServer: false,
     timeout: 60_000,
