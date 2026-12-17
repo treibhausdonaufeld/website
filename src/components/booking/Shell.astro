@@ -1,10 +1,10 @@
 ---
 /** Rahmen für die Buchungsschritte: Zurück-Link, „Schritt X von 4“, Fortschrittsbalken. */
-interface Props { step?: number; back?: { href: string; label: string } | null; backForm?: boolean; context?: string }
-const { step, back = null, context } = Astro.props;
+interface Props { step?: number; back?: { href: string; label: string } | null; backForm?: boolean; context?: string; wide?: boolean }
+const { step, back = null, context, wide = false } = Astro.props;
 ---
 <div class="wrap shell-wrap">
-  <div class="shell">
+  <div class:list={['shell', { wide }]}>
     {(back || step || Astro.slots.has('back')) && (
       <div class="head">
         <div class="row between">
@@ -22,6 +22,7 @@ const { step, back = null, context } = Astro.props;
 <style>
   .shell-wrap { padding-top: 40px; padding-bottom: 64px; }
   .shell { max-width: 600px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 24px; overflow: hidden; }
+  .shell.wide { max-width: 920px; }
   .head { padding: 18px 28px 0; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
   .between { justify-content: space-between; font-size: var(--text-body); }
   .progress { height: 6px; background: var(--line-soft); border-radius: 999px; margin-top: 12px; overflow: hidden; }

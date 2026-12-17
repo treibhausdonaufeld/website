@@ -1,10 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Photo from '../../components/Photo.astro';
-import T from '../../components/T.astro';
-
-const rooms = (await getCollection('rooms')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+import Email from '../../components/Email.astro';
 ---
 <Base title="Viertelräume" description="Dein Nachbarschaftszentrum im Herzen des Viertels: Viertelküche und Viertelsaal im Treibhaus Donaufeld – offen für Initiativen, Projekte und Feste aus dem Grätzl." alternate="/en/rooms">
   <section class="wrap section">
@@ -12,25 +8,13 @@ const rooms = (await getCollection('rooms')).sort((a, b) => a.data.reihenfolge -
     <h1>Viertelräume</h1>
     <p class="lead">Die Viertelräume unseres Wohnprojekts sind ein Ort des Kennenlernens und des Austausches – offen für zahlreiche Initiativen und Projekte. Die Veranstaltungen, die hier stattfinden, sind so bunt wie die Nachbarschaft.</p>
     <div class="prose" style="margin-top:24px">
-      <p>Wenn du dein Grätzl mitgestalten möchtest und eine Idee für eine Veranstaltung oder für einen Workshop hast, stehen unsere gemütliche Viertelküche oder der gut ausgestattete Viertelsaal zur Verfügung – oder beide Räume zusammen. Wir unterstützen dich nach Möglichkeit gern bei Planung und Umsetzung deiner Idee: Komm einfach vorbei, <a href="/kontakt">schreib uns</a> oder nutze unser <a href="/buchen">Anfrage-Formular</a>.</p>
-    </div>
-    <div class="grid-3" style="margin-top:40px">
-      {rooms.map((r) => (
-        <article class="card room">
-          <Photo src={r.data.bilder[0]?.src} alt={r.data.bilder[0]?.alt ?? r.data.name} ratio="3/2" />
-          <h2><a href={`/raeume/${r.id}`}>{r.data.name}</a></h2>
-          <p class="muted">ca. {r.data.kapazitaet} Personen · {r.data.nutzung}</p>
-          <p><T text={r.data.kurz} /></p>
-          {r.data.einschulung && <p><mark class="todo">nur mit Einschulung</mark></p>}
-          <p class="row"><a class="btn" href={`/buchen/zeit?raum=${r.data.bookingId}`}>Anfragen</a> <a href={`/raeume/${r.id}`}>Wann ist frei?</a></p>
-        </article>
-      ))}
+      <p>Wenn du dein Grätzl mitgestalten möchtest und eine Idee für eine Veranstaltung oder für einen Workshop hast, stehen unsere gemütliche Viertelküche oder der gut ausgestattete Viertelsaal zur Verfügung – oder beide Räume zusammen. Wir unterstützen dich nach Möglichkeit gern bei Planung und Umsetzung deiner Idee: Komm einfach vorbei, kontaktiere uns <Email>per E-Mail</Email> oder über unser <a href="/buchen">Anfrage-Formular</a>.</p>
     </div>
 
-    <div style="margin-top:56px">
+    <div style="margin-top:40px">
       <h2>Veranstaltungskalender</h2>
-      <p>Bei uns ist bereits viel los! Sieh dir hier an, was gerade in den Viertelräumen stattfindet.</p>
-      <p class="row"><a class="btn" href="/termine">Zum Veranstaltungskalender</a> <a href="/termine.ics">Kalender abonnieren (iCal)</a></p>
+      <p>Bei uns ist bereits viel los! Sieh dir hier unsere aktuellen Veranstaltungen an:</p>
+      <p class="row"><a class="btn" href="/termine">Veranstaltungskalender</a> <a href="/termine.ics">Kalender abonnieren (iCal)</a></p>
     </div>
 
     <p class="notice" style="margin-top:40px">Du kannst die Räume selbstverständlich auch für private Feiern, Meetings oder geschlossene Veranstaltungen buchen – solche Termine erscheinen nicht im öffentlichen Kalender. <a href="/buchen">Räume buchen →</a></p>
@@ -58,8 +42,3 @@ const rooms = (await getCollection('rooms')).sort((a, b) => a.data.reihenfolge -
     </div>
   </section>
 </Base>
-<style>
-  .room :global(.photo) { border-width: 0; box-shadow: none; border-radius: 8px; margin-bottom: 16px; }
-  .room h2 { margin: 0 0 4px; }
-  .room h2 a { color: var(--ink); text-decoration: none; }
-</style>
