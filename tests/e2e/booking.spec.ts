@@ -4,8 +4,8 @@ import { codeFor, futureDate } from './helpers';
 
 async function fillRequest(page: Page, date: string, von: string, bis: string, email: string) {
   await page.goto('/buchen');
-  await page.getByLabel(/Viertelsaal/).check();
-  await page.getByRole('button', { name: 'Weiter: Zeit wählen' }).click();
+  await page.getByRole('link', { name: 'Viertelsaal anfragen' }).click();
+  await expect(page.getByText('Schritt 2 von 4')).toBeVisible();
   await page.goto(`/buchen/zeit?raum=viertelsaal&datum=${date}`);
   await page.locator('#von').selectOption(von);
   await page.locator('#bis').selectOption(bis);

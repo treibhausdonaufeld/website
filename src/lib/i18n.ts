@@ -11,9 +11,7 @@ export const nav: Record<Lang, NavItem[]> = {
   de: [
     { href: '/termine', label: 'Was ist los' },
     { href: '/raeume', label: 'Viertelräume' },
-    /* Auf dem Handy ist das der einzige Weg zum Formular: der Buchen-Knopf
-       im Kopf ist ab 1023 px ausgeblendet, hier ist er der Menüpunkt. */
-    { href: '/buchen', label: 'Raum buchen', mobileOnly: true },
+    { href: '/buchen', label: 'Räume buchen' },
     { href: '/foodcoop', label: 'Foodcoop' },
     { href: '/ueber-uns', label: 'Über uns' },
     { href: '/kontakt', label: 'Kontakt' },

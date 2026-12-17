@@ -41,7 +41,7 @@ const L = t[lang];
       if (e.key === 'Escape' && header.hasAttribute('data-open')) { set(false); btn.focus(); }
     });
     // Beim Wechsel auf Desktop-Breite den Zustand zurücksetzen.
-    matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+    matchMedia('(min-width: 1100px)').addEventListener('change', (e) => { if (e.matches) set(false); });
   }
 </script>
 <style>
@@ -63,9 +63,9 @@ const L = t[lang];
   [data-open] .burger i:nth-child(2) { opacity: 0; }
   [data-open] .burger i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-  /* Burger-Menü bis 1023 px: darunter bricht die waagrechte Navigation um
+  /* Burger-Menü bis 1099 px: darunter bricht die waagrechte Navigation um
      und der Kopf würde zweizeilig. */
-  @media (max-width: 1023px) {
+  @media (max-width: 1099px) {
     .bar { gap: 12px 16px; padding-top: 14px; padding-bottom: 14px; }
     .bar :global(.logo img) { height: 44px !important; }
     /* Ohne JavaScript: Menü unter dem Logo, Einträge umbrechen statt abschneiden. */
