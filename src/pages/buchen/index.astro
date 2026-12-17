@@ -25,8 +25,22 @@ const error = Astro.url.searchParams.get('fehler') === 'raum';
         <article class="card room">
           <Photo src={r.data.bilder[0]?.src} alt={r.data.bilder[0]?.alt ?? r.data.name} ratio="3/2" />
           <h2><a href={`/raeume/${r.id}`}>{r.data.name}</a></h2>
-          <p class="muted">ca. {r.data.kapazitaet} Personen · {r.data.nutzung}</p>
+          <p class="muted">ca. {r.data.kapazitaet} Personen{r.data.flaeche && ` · ${r.data.flaeche} m²`} · {r.data.nutzung}</p>
           <p><T text={r.data.kurz} /></p>
+          {r.data.ausstattung.length > 0 && (
+            <>
+              <h3>Ausstattung</h3>
+              <ul class="ausstattung">
+                {r.data.ausstattung.map((a) => <li><T text={a} /></li>)}
+              </ul>
+            </>
+          )}
+          {r.data.kostenHinweis && (
+            <>
+              <h3>Kosten</h3>
+              <p><T text={r.data.kostenHinweis} /></p>
+            </>
+          )}
           {r.data.einschulung && <p><mark class="todo">nur mit Einschulung</mark></p>}
           <p class="row"><a class="btn" href={`/buchen/zeit?raum=${r.data.bookingId}`} aria-label={`${r.data.name} anfragen`}>Anfragen</a> <a href={`/raeume/${r.id}`}>Wann ist frei?</a></p>
         </article>
@@ -37,7 +51,12 @@ const error = Astro.url.searchParams.get('fehler') === 'raum';
 </Base>
 <style>
   .rooms { gap: 24px; margin-top: 24px; }
+  .room { display: flex; flex-direction: column; }
   .room :global(.photo) { border-width: 0; box-shadow: none; border-radius: 8px; margin-bottom: 16px; }
   .room h2 { margin: 0 0 4px; }
   .room h2 a { color: var(--ink); text-decoration: none; }
+  .room h3 { margin: 20px 0 6px; }
+  .room > .row:last-child { margin-top: auto; padding-top: 20px; }
+  .ausstattung { margin: 0; padding-left: 1.2em; }
+  .ausstattung li { margin: 4px 0; }
 </style>
